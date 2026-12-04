@@ -66,6 +66,20 @@ public class MessageInputControllerTest {
         assertTrue(secondChannel.getChatlog().getMessages().isEmpty());
     }
 
+    @Test
+    public void cantPostToChannelOnceAccessIsRemoved(){
+        input.onSend.accept("hello");
+
+        Message message = firstChannel.getChatlog().getMessages().getFirst();
+        assertEquals("hello", message.getText());
+
+        first.revokeAccess(account.getProfile(first), firstChannel);
+        assertThrows(IllegalArgumentException.class, () -> input.onSend.accept("Goodbye"));
+
+        message = firstChannel.getChatlog().getMessages().getLast();
+        assertEquals("hello", message.getText());
+    }
+
     private Channel joinedChannel(Workspace workspace) {
         Channel channel = new Channel(workspace.getId(), "Channel", true);
         account.addWorkspace(workspace);
@@ -73,6 +87,8 @@ public class MessageInputControllerTest {
         workspace.joinChannel(account.getProfile(workspace), channel);
         return channel;
     }
+
+
 
     private static class FakeInput implements MessageInput {
         Consumer<String> onSend;

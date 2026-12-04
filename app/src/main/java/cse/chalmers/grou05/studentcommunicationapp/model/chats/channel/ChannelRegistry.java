@@ -26,7 +26,8 @@ public class ChannelRegistry implements HandlesChannels {
 
     @Override
     public boolean containsChannel(String channelId) {
-        return entries.containsKey(channelId);
+
+        return entries.containsKey(channelId) && (entries.get(channelId).status != ChannelStatus.DELETED);
     }
 
     @Override

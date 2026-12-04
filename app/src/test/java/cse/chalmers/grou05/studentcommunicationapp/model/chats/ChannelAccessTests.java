@@ -189,6 +189,7 @@ public class ChannelAccessTests {
                 () -> channelAccess.revokeAccess(alice, null));
     }
 
+
     @Test
     void revokingAccessFromUnknownProfileThrows() {
         assertThrows(IllegalArgumentException.class,
@@ -235,4 +236,14 @@ public class ChannelAccessTests {
                 () -> channelAccess.inviteToChannel(alice, bob, privateChannel));
         assertFalse(channelAccess.hasProfileAccess(bob, privateChannel));
     }
+
+    @Test
+    void revokingAccessGivesFalsFromHasProfileAccess(){
+        channelAccess.addProfile(alice);
+        channelAccess.addProfileAccess(alice, publicChannel);
+        channelAccess.revokeAccess(alice, publicChannel);
+
+        assertFalse(channelAccess.hasProfileAccess(alice, publicChannel));
+    }
+
 }

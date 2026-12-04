@@ -158,7 +158,7 @@ class WorkspaceTest {
 
     @Test
     void getChannelThrowsForMissingId() {
-        assertThrows(IllegalArgumentException.class, () -> workspace.getChannel("c1"));
+        assertThrows(NoSuchElementException.class, () -> workspace.getChannel("c1"));
     }
 
     @Test
@@ -174,6 +174,25 @@ class WorkspaceTest {
     @Test
     void removingMissingChannelThrows() {
         assertThrows(IllegalArgumentException.class, () -> workspace.removeChannel(publicChannel));
+    }
+
+    @Test
+    public void canPostGivesTrue() {
+        workspace.addProfile(alice);
+        workspace.addChannel(publicChannel);
+        workspace.joinChannel(alice, publicChannel);
+
+        assertTrue(workspace.canPost(alice, publicChannel));
+    }
+
+    @Test
+    public void canPostGivesFalseIfChannelRemoved() {
+        workspace.addProfile(alice);
+        workspace.addChannel(publicChannel);
+        workspace.joinChannel(alice, publicChannel);
+        workspace.removeChannel(publicChannel);
+
+        assertFalse(workspace.canPost(alice, publicChannel));
     }
 
     // --- access ---
